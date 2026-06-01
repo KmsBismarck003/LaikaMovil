@@ -1,0 +1,139 @@
+/* Estilos para la tarjeta interactiva 3D */
+.card-container {
+  perspective: 1000px;
+  width: 100%;
+  max-width: 380px;
+  height: 220px;
+  margin: 0 auto 1.5rem auto;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-style: preserve-3d;
+}
+
+.card-container.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 1.25rem;
+  border-width: 1px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  transition: background 0.5s ease, border-color 0.5s ease;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem 0;
+}
+
+/* Efecto de brillo de vidrio */
+.glass-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 60%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.glass-glow {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 70%);
+  top: -50px;
+  left: -50px;
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+/* Banda magnética en la parte trasera de la tarjeta */
+.magnetic-strip {
+  width: 100%;
+  height: 40px;
+  background: #111;
+  margin-top: 0.5rem;
+}
+
+/* Firma y panel CVV */
+.signature-panel {
+  background: rgba(255, 255, 255, 0.85);
+  height: 35px;
+  margin: 0.75rem 1.5rem;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+}
+
+.cvv-text {
+  font-family: monospace;
+  font-size: 14px;
+  font-weight: bold;
+  color: #111;
+  letter-spacing: 2px;
+}
+
+/* Chip de tarjeta */
+.card-chip {
+  width: 42px;
+  height: 32px;
+  background: linear-gradient(135deg, #fce0ad 0%, #dfac6c 50%, #c68b45 100%);
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.5), 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.card-chip::before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  right: 10%;
+  bottom: 10%;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+}
+
+.card-chip-line {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.2);
+}
+.card-chip-line-h {
+  width: 100%;
+  height: 1px;
+  left: 0;
+  top: 50%;
+}
+.card-chip-line-v1 {
+  width: 1px;
+  height: 100%;
+  left: 33%;
+  top: 0;
+}
+.card-chip-line-v2 {
+  width: 1px;
+  height: 100%;
+  left: 66%;
+  top: 0;
+}
